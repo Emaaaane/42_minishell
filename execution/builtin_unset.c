@@ -60,7 +60,6 @@ static void	delete_env_node(t_env **env_list, char *key)
 				*env_list = cur->next;
 			else
 				prev->next = cur->next;
-
 			free(to_delete->key);
 			free(to_delete->value);
 			free(to_delete);

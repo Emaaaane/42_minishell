@@ -15,7 +15,8 @@
 int builtin_env(t_cmnd *cmd , t_env *list_env)
 {
     (void)cmd;
-    
+    // if(!list_env)
+    //     return 0;
     for (t_env *tmp = list_env; tmp != NULL; tmp = tmp->next)
     {
         if (tmp->value != NULL && tmp->exported == 1)
