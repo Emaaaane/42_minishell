@@ -6,36 +6,34 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/19 18:28:09 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/06/19 22:47:43 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/06 18:36:20 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void builtin_exit(char **args)
+int	builtin_exit(char **args)
 {
-    long status = 0;
-
-    printf("exit\n");
-
-    if (args[1])
-    {
-        if (!is_numeric(args[1]))
-        {
-            fprintf(stderr, "minishell: exit: %s: numeric argument required\n", args[1]);
-            exit(255);
-        }
-        else if (args[2])
-        {
-            fprintf(stderr, "minishell: exit: too many arguments\n");
-            return;
-        }
-        else
-        {
-            status = atol(args[1]);
-            exit((int)((status % 256 + 256) % 256));
-        }
-    }
-    else
-        exit(0);
+	printf("exit\n");
+	if (args[1])
+	{
+		if (!is_numeric(args[1]))
+		{
+			ft_putstr_fd("minishell: exit: ", 2);
+			ft_putstr_fd(args[1], 2);
+			ft_putstr_fd(": numeric argument required\n", 2);
+			exit(255);
+		}
+		else if (args[2])
+		{
+			ft_putstr_fd("minishell: exit: too many arguments\n", 2);
+			return (1);
+		}
+		else
+			exit_s(ft_atoi(args[1]));
+	}
+	else
+		exit_s(0);
+	exit(exit_s(-1));
+	return (0);
 }

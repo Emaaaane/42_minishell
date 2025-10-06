@@ -6,7 +6,7 @@
 /*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 16:21:24 by hacharka          #+#    #+#             */
-/*   Updated: 2025/09/29 20:27:29 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/06 18:47:51 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,7 @@ int	exit_status(int i, char **ret)
 	char	*tmp;
 	char	*new_ret;
 
-	// tmp = ft_itoa(g_exit_status);
-	tmp = NULL;
+	tmp = ft_itoa(exit_s(-1));
 	new_ret = ft_strjoin_free(*ret, tmp);
 	*ret = new_ret;
 	i += 2;
@@ -55,22 +54,23 @@ char	*replace_value(char *str, int *i, t_env *env)
 
 	len = 0;
 	start = *i;
-	while (str[start + len] && (ft_isalnum(str[start + len]) || str[start + len] == '_'))
+	while (str[start + len] && (ft_isalnum(str[start + len])
+			|| str[start + len] == '_'))
 		len++;
 	if (len == 0)
-		return ft_strdup(""); 
+		return (ft_strdup("")); 
 	key = ft_substr(str, start, len);
 	val = search_in_env(env, key); 
 	*i += len;
 	free(key);
-	return val;
+	return (val);
 }
 
 int	variable_expansion(char *str, int i, char **ret, t_env *env)
 {
 	char	*tmp;
 	char	*new_ret;
-	
+
 	i++;
 	tmp = replace_value(str, &i, env);
 	if (tmp)

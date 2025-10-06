@@ -12,61 +12,74 @@
 
 #include "minishell.h"
 
-// int g_exit_status = 0;
-
-// void	handler(int sig)
-// {
-// 	(void)sig;
-// 	write(1, "\n", 1);
-// 	rl_on_new_line();
-// 	rl_replace_line("", 0);
-// 	rl_redisplay();
-// 	// return ;
-// }
-void    ll()
+void	disable_echoctl(void)
 {
-	system("leaks minishell");
+	struct termios	term;
+
+	tcgetattr (STDIN_FILENO, &term);
+	term.c_lflag &= ~ECHOCTL;
+	tcsetattr (STDIN_FILENO, TCSANOW, &term);
 }
 
-int main(int ac, char **av, char **env)
+void	enable_echoctl(void)
 {
-    char    *input;
-    t_token *tokens;
-    t_cmnd  *cmd_list;
-    t_env   *list_env;
-    
-    (void)ac;
-    (void)av;
-    tokens = NULL;
-    list_env = init_env_from_envp(env);
-    //atexit(ll);
-    while (1)
-    {
-        signals_main();
-        input = readline("minishell$ ");
-        if (!input)
-        {
-            printf("exit\n");
-            break;
-        }
-        add_history(input);	
-        if (check_syntax(input))
-        {
-            free(input);
-            continue;
-        }
-        free_tkns(&tokens);
-        tokens = tokenize(input);
-        cmd_list = parser(tokens,list_env);
-        if (cmd_list)
-        {
-            execute_commands(cmd_list, list_env);
-            free_commandes(&cmd_list);
-        }
-        free(input);
-    }
-    free_env(list_env);
-    // rl_clear_history();
-    return (0);
+	struct termios	term;
+
+	tcgetattr (STDIN_FILENO, &term);
+	term.c_lflag |= ECHOCTL;
+	tcsetattr (STDIN_FILENO, TCSANOW, &term);
 }
 
+t_env	*set_env(int ac, char **av, char **env)
+{
+	t_env	*list;
+
+	(void)ac;
+	(void)av;
+	return (list = init_env_from_envp(env));
+}
+
+void	parse_cmnd(char *input, t_env *list_env)
+{
+	t_token	*tokens;
+	t_cmnd	*cmd_list;
+
+	tokens = tokenize(input);
+	cmd_list = parser(tokens, list_env);
+	if (cmd_list)
+	{
+		execute_commands(cmd_list, list_env);
+		free_commandes(&cmd_list);
+	}
+	free_tkns(&tokens);
+	free(input);
+}
+
+int	main(int ac, char **av, char **env)
+{
+	char	*input;
+	t_env	*list_env;
+
+	list_env = set_env(ac, av, env);
+	while (1)
+	{
+		disable_echoctl();
+		signals_main();
+		input = readline("minishell$ ");
+		if (!input)
+		{
+			printf("exit\n");
+			break ;
+		}
+		enable_echoctl();
+		add_history(input);
+		if (check_syntax(input))
+		{
+			free(input);
+			continue ;
+		}
+		parse_cmnd(input, list_env);
+	}
+	free_env(list_env);
+	rl_clear_history();
+}

@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 14:28:14 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/02 10:13:31 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 20:21:19 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ bool	wait_and_exit(int last_pid)
 	}
 	return (false);
 }
+
 void	child_process(t_env *env, t_cmnd *cmd)
 {
 	char	*path;
@@ -89,8 +90,8 @@ void	child_process(t_env *env, t_cmnd *cmd)
 			exit(127);
 		envp = env_list_to_array(env);
 		if (execve(path, cmd->args, envp) == -1)
-			return (error_message(errno, cmd->args[0], NULL),
-				free(path), free_strarray(&envp), exit(1));
+			return (error_message(errno, cmd->args[0], NULL), free(path),
+				free_strarray(&envp), exit(1));
 	}
 }
 
@@ -118,10 +119,9 @@ void	parent_process(t_cmnd *cmd)
 	}
 }
 
-
 void	execute_pipeline(t_cmnd *cmd_list, t_env *env_list)
 {
-	int		fork_pid;
+	int	fork_pid;
 
 	while (cmd_list)
 	{

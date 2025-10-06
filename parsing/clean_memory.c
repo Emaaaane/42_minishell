@@ -12,38 +12,33 @@
 
 #include "../minishell.h"
 
-void	free_red(t_redirect **red)
-{
-	t_redirect	*tmp;
-
-	while(*red)
-	{
-		tmp = *red;
-		*red = (*red)->next;
-		if (tmp->file)
-			free(tmp->file);
-		free(tmp);
-	}
-}
-
 void	free_commandes(t_cmnd **command)
 {
-	t_cmnd	*tmp;
+	t_cmnd		*tmp;
+	t_redirect	*rd;
 
-	while(*command)
+	while (*command)
 	{
 		tmp = *command;
 		*command = (*command)->next;
 		free_args(tmp->args);
-		free_red(&tmp->red);
+		while (tmp->red)
+		{
+			rd = tmp->red;
+			tmp->red = tmp->red->next;
+			if (rd->file)
+				free(rd->file);
+			free(rd);
+		}
 		free(tmp);
 	}
 }
+
 void	free_tkns(t_token **tkns)
 {
 	t_token	*tmp;
 
-	while(*tkns)
+	while (*tkns)
 	{
 		tmp = *tkns;
 		*tkns = (*tkns)->next_token;
@@ -58,7 +53,7 @@ void	free_args(char	**args)
 	int	i;
 
 	i = 0;
-	while(args[i])
+	while (args[i])
 	{
 		free(args[i]);
 		i++;

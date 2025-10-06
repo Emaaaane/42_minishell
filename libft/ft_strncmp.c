@@ -6,16 +6,18 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:45:04 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/06/12 19:08:43 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 18:19:50 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int ft_strncmp(char *s1, char *s2, int n)
+int	ft_strncmp(char *s1, char *s2, int n)
 {
-    int i = 0;
-    while(s1[i] && s2[i] && s1[i] == s2[i] && i < n - 1)
-        i++;
-    return(s1[i] - s2[i]);
+	int	i;
+
+	i = 0;
+	while (s1[i] && s2[i] && s1[i] == s2[i] && i < n - 1)
+		i++;
+	return (s1[i] - s2[i]);
 }

@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 17:17:06 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/01 18:13:18 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/06 17:03:47 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,8 @@ void	print_export_list(t_env *env_list)
 int	split_by_delimiter(char *input, const char *delimiter, char **key,
 		char **value)
 {
-	char *delim_pos;
-	size_t key_len;
+	char	*delim_pos;
+	size_t	key_len;
 
 	delim_pos = ft_strnstr(input, delimiter, ft_strlen(input));
 	if (!delim_pos)
@@ -61,34 +61,35 @@ int	split_by_delimiter(char *input, const char *delimiter, char **key,
 	return (1);
 }
 
-void	concat_value(t_env **env_list, char *arg, char *key, char *value,
-		int exported)
+void	concat_value(t_params *params, char *key, char *value)
 {
-	t_env *node;
-	if (split_by_delimiter(arg, "+=", &key, &value))
+	t_env	*node;
+	char	*joined;
+
+	if (split_by_delimiter(params->arg, "+=", &key, &value))
 	{
-		node = find_in_env_list(*env_list, key);
+		node = find_in_env_list((*params->env_list), key);
 		if (node && node->value)
 		{
-			char *joined = ft_strjoin(node->value, value);
-			update_env(env_list, key, joined);
+			joined = ft_strjoin(node->value, value);
+			update_env(params->env_list, key, joined);
 			free(joined);
 		}
 		else
-			add_env(env_list, key, value, exported);
+			add_env(params->env_list, key, value, params->exported);
 		free(key);
 		free(value);
 	}
 }
-void	export_equal(t_env **env_list, char *arg, char *key, char *value,
-		int exported)
+
+void	export_equal(t_params *params, char *key, char *value)
 {
-	if (split_by_delimiter(arg, "=", &key, &value))
+	if (split_by_delimiter(params->arg, "=", &key, &value))
 	{
-		if (find_in_env_list(*env_list, key))
-			update_env(env_list, key, value);
+		if (find_in_env_list((*params->env_list), key))
+			update_env(params->env_list, key, value);
 		else
-			add_env(env_list, key, value, exported);
+			add_env(params->env_list, key, value, params->exported);
 		free(key);
 		free(value);
 	}

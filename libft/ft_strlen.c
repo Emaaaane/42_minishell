@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 15:53:41 by hacharka          #+#    #+#             */
-/*   Updated: 2025/06/28 19:34:07 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 18:19:25 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ size_t	ft_strlen(const char *s)
 	size_t	len;
 
 	len = 0;
-	if(!s)
-		return 0;
+	if (!s)
+		return (0);
 	while (s[len] != '\0')
 		len++;
 	return (len);
@@ -26,7 +26,7 @@ size_t	ft_strlen(const char *s)
 
 int	ft_len(char **args)
 {
-	int len;
+	int	len;
 
 	len = 0;
 	while (args[len])

@@ -14,7 +14,6 @@
 
 #include "../minishell.h"
 
-
 void	add_to_list(t_token **head, t_token *node)
 {
 	t_token	*tmp;
@@ -63,38 +62,6 @@ void	add_to_tokens_with_space(t_token **tokens, char *val, int has_space)
 	add_to_list(tokens, new);
 }
 
-
-void	print_result(t_token *tokens)
-{
-	t_token	*tmp = tokens;
-	while (tmp)
-	{
-		if (tmp->token_type == WORD && tmp->q_type == GENERAL)
-			printf("token: {%s}{Word}{GENERAL}flag: %d\n", tmp->value, tmp->space);
-		else if (tmp->token_type == WORD && tmp->q_type == DOUBLE)
-			printf("token: {%s}{Word}{DOUBLE}flag: %d\n", tmp->value, tmp->space);
-		else if (tmp->token_type == WORD && tmp->q_type == SINGLE)
-			printf("token: {%s}{Word}{SINGLE}flag: %d\n", tmp->value, tmp->space);
-		else if (tmp->token_type == PIPE)
-			printf("token: {%s}{PIPE}\n", tmp->value);
-		else if (tmp->token_type == REDIC_OUT)
-			printf("token: {%s}{REDIR_OUT}\n", tmp->value);
-		else if (tmp->token_type == REDIR_IN)
-			printf("token: {%s}{REDIR_IN}\n", tmp->value);
-		else if (tmp->token_type == HEREDOC)
-			printf("token: {%s}{HEREDOC}\n", tmp->value);
-		else if (tmp->token_type == APPEND)
-			printf("token: {%s}{APPEND}\n", tmp->value);
-		else if (tmp->token_type == AND)
-			printf("token: {%s}{AND}\n", tmp->value);
-		else
-			printf("token: {%s}{UNKNOWN}\n", tmp->value);
-		// printf("Adress of token : %p (%s)\n", tmp->value, tmp->value);
-		tmp  = tmp->next_token;
-	}
-}
-
-
 t_token	*tokenize(char *input)
 {
 	t_token	*tokens;
@@ -114,9 +81,6 @@ t_token	*tokenize(char *input)
 			i += split_words(&input[i], &tokens);
 		else
 			i++;
-    }
-	//print_result(tokens);
-    return tokens;
+	}
+	return (tokens);
 }
-
-

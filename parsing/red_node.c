@@ -6,13 +6,14 @@
 /*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 17:32:08 by hacharka          #+#    #+#             */
-/*   Updated: 2025/09/30 20:03:16 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/04 16:54:04 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-t_redirect *redirect_node(t_type red, char *file, int quoted, int ambiguous_red)
+t_redirect	*redirect_node(t_type red, char *file,
+		int quoted, int ambiguous_red)
 {
 	t_redirect	*node;
 
@@ -20,8 +21,8 @@ t_redirect *redirect_node(t_type red, char *file, int quoted, int ambiguous_red)
 	if (!node)
 		return (NULL);
 	node->type = red;
-	if (node->type == HEREDOC && quoted == 1)
-		node->expand_in_body = quoted;
+	if (node->type == HEREDOC && quoted == 0)
+		node->expand_in_body = 1;
 	else
 		node->expand_in_body = 0;
 	node->file = ft_strdup(file);

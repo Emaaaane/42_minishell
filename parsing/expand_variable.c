@@ -20,6 +20,7 @@ int	should_expand(t_token *data)
 		return (1);
 	return (0);
 }
+
 int	invalide_variable(char *str)
 {
 	int	i;
@@ -48,6 +49,7 @@ char	*ft_strjoin_free(char *s1, char *s2)
 	free(s2);
 	return (ret);
 }
+
 char	*set_the_rest(char *str, int i, char *ret)
 {
 	char	*val;
@@ -57,10 +59,10 @@ char	*set_the_rest(char *str, int i, char *ret)
 	val[0] = str[i];
 	val[1] = '\0';
 	tmp = ft_strjoin_free(ret, val);
-	return tmp;
+	return (tmp);
 }
 
-char *expand_var(char *str, t_env *env)
+char	*expand_var(char *str, t_env *env)
 {
 	char	*ret;
 	int		i;
@@ -69,14 +71,13 @@ char *expand_var(char *str, t_env *env)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == '$')
+		if (str[i] == '$' && str[i + 1])
 		{
-			if (str[i] == '$' &&  str[i + 1] && str[i + 1] == '?')
+			if (str[i] == '$' && str[i + 1] == '?')
 				i = exit_status(i, &ret);
-			else if (str[i] == '$' &&  str[i + 1] && (ft_isalnum(str[i + 1]) || str[i + 1] == '_'))
+			else if (str[i] == '$' 
+				&& (ft_isalnum(str[i + 1]) || str[i + 1] == '_'))
 				i = variable_expansion(str, i, &ret, env);
-			else
-				i++;
 		}
 		else
 		{
@@ -84,5 +85,5 @@ char *expand_var(char *str, t_env *env)
 			i++;
 		}
 	}
-	return ret;
+	return (ret);
 }

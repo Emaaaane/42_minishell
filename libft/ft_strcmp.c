@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 15:54:21 by hacharka          #+#    #+#             */
-/*   Updated: 2025/06/19 17:46:47 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 18:18:43 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ int	ft_strcmp(const char *s1, const char *s2)
 {
 	int	i;
 
-	// printf("%s\n%s\n", s1, s2);
 	if (!s1 || !s2)
 		return (0);
 	i = 0;

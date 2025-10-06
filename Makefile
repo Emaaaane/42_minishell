@@ -19,6 +19,7 @@ SRC = 	parsing/parsing.c \
 		parsing/cmnd_node.c \
 		parsing/environment.c \
 		parsing/errors.c \
+		parsing/errors1.c \
 		parsing/operators.c \
 		parsing/utils2.c \
 		parsing/expand_variable.c \
@@ -40,7 +41,8 @@ SRC = 	parsing/parsing.c \
 		libft/ft_strlcpy.c \
 		libft/ft_strchr.c \
 		libft/ft_strncmp.c \
-		libft/ft_itoa.c\
+		libft/ft_itoa.c \
+		libft/ft_atoi.c \
 		execution/builtin_cd.c \
 		execution/builtin_echo.c \
 		execution/builtin_env.c \

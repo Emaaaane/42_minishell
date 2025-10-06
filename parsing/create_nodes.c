@@ -18,6 +18,11 @@ void	new_list(t_token **current, char **words)
 {
 	int	i;
 
+	if (words[0])
+	{
+		free((*current)->value);
+		(*current)->value = ft_strdup(words[0]);
+	}
 	i = 1;
 	while (words[i])
 	{
@@ -30,21 +35,17 @@ void	new_list(t_token **current, char **words)
 
 void	word_spliting(t_token **current, char *expanded)
 {
-	char	**words = NULL;
+	char	**words;
 
+	words = NULL;
 	if ((*current)->q_type == GENERAL)
 	{
 		if (ft_strcmp(expanded, ""))
 		{
 			words = ft_split(expanded, ' ');
-			if(words == NULL)
+			if (words == NULL)
 				return ;
 			free(expanded);
-			if (words[0])
-			{
-				free((*current)->value);
-				(*current)->value = ft_strdup(words[0]);
-			}
 			new_list(current, words);
 		}
 		else
@@ -57,7 +58,7 @@ void	word_spliting(t_token **current, char *expanded)
 		(*current)->value = expanded;
 }
 
-t_token	*expand_redirection(t_token *current, t_env *env, char *expanded, int *flag)
+t_token	*expand_redi(t_token *current, t_env *env, char *expanded, int *flag)
 {
 	char	**words;
 
@@ -88,15 +89,15 @@ t_token	*expand_redirection(t_token *current, t_env *env, char *expanded, int *f
 
 void	expand_variable(t_token **tmp, t_env *env, int *flag)
 {
-	t_token *current;
-	char *expanded;
+	t_token	*current;
+	char	*expanded;
 
 	current = *tmp;
 	*flag = 0;
-	while (current && current->token_type != PIPE && current->token_type != AND)
+	while (current && current->token_type != PIPE)
 	{
 		if (isredirection(current))
-			current = expand_redirection(current, env, expanded, flag);
+			current = expand_redi(current, env, expanded, flag);
 		else if (!isredirection(current) && should_expand(current))
 		{
 			*flag = 1;

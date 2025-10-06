@@ -3,44 +3,47 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_cd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 17:19:37 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/09/30 17:19:37 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/04 19:22:07 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../minishell.h"
 
-char *check_env_value(char *key , t_env **env_list)
+char	*check_env_value(char *key, t_env **env_list)
 {
-	if (ft_strcmp(key, "PWD") == 0 )
+	char	*cwd;
+
+	if (ft_strcmp(key, "PWD") == 0)
 	{
-		char *cwd = getcwd(NULL, 0);
+		cwd = getcwd(NULL, 0);
 		if (cwd)
 		{
-			add_env(env_list, "PWD", cwd, 1); 
+			add_env(env_list, "PWD", cwd, 1);
 			free(cwd);
 			return (get_env_value("PWD", env_list));
 		}
 	}
-    if (ft_strcmp(key, "OLDPWD") == 0)
+	if (ft_strcmp(key, "OLDPWD") == 0)
 	{
-		char *cwd = getcwd(NULL, 0);
+		cwd = getcwd(NULL, 0);
 		if (cwd)
 		{
-			add_env(env_list, "OLDPWD", cwd, 1); 
+			add_env(env_list, "OLDPWD", cwd, 1);
 			free(cwd);
 			return (get_env_value("OLDPWD", env_list));
 		}
 	}
-	return NULL;
+	return (NULL);
 }
 
 char	*get_env_value(char *key, t_env **env_list)
 {
-	t_env *tmp = *env_list;
+	t_env	*tmp;
+
+	tmp = *env_list;
 	while (tmp != NULL)
 	{
 		if (ft_strcmp(tmp->key, key) == 0)
@@ -51,65 +54,64 @@ char	*get_env_value(char *key, t_env **env_list)
 	return (NULL);
 }
 
-static int err_targ(char *target)
+static int	err_targ(char *target)
 {
 	if (chdir(target) != 0)
 	{
 		printf("minishell: cd: %s: %s\n", target, strerror(errno));
 		return (1);
 	}
-	return 0;
-}
-static char *get_cd_target(t_cmnd *cmd, t_env **env_list)
-{
-    char *target;
-
-    if (!cmd->args[1] || cmd->args[1][0] == '\0')
-    {
-        target = get_env_value("HOME", env_list);
-        if (!target)
-        {
-            ft_putstr_fd("minishell: cd: HOME not set\n", 2);
-            return (NULL);
-        }
-    }
-    else if (!ft_strcmp(cmd->args[1], "-"))
-    {
-        target = get_env_value("OLDPWD", env_list);
-        if (target)
-            printf("%s\n", target);
-    }
-    else
-        target = cmd->args[1];
-    return (target);
+	return (0);
 }
 
-
-int builtin_cd(t_cmnd *cmd, t_env **env_list)
+static char	*get_cd_target(t_cmnd *cmd, t_env **env_list)
 {
-    char *target;
-    char *old_pwd;
-    char *new_pwd;
+	char	*target;
 
-    old_pwd = getcwd(NULL, 0);
-    if (!old_pwd)
+	if (!cmd->args[1] || cmd->args[1][0] == '\0')
+	{
+		target = get_env_value("HOME", env_list);
+		if (!target)
+		{
+			ft_putstr_fd("minishell: cd: HOME not set\n", 2);
+			return (NULL);
+		}
+	}
+	else if (!ft_strcmp(cmd->args[1], "-"))
+	{
+		target = get_env_value("OLDPWD", env_list);
+		if (target)
+			printf("%s\n", target);
+	}
+	else
+		target = cmd->args[1];
+	return (target);
+}
+
+int	builtin_cd(t_cmnd *cmd, t_env **env_list)
+{
+	char	*target;
+	char	*old_pwd;
+	char	*new_pwd;
+
+	old_pwd = getcwd(NULL, 0);
+	if (!old_pwd)
 	{
 		printf("minishell: cd: %s\n", strerror(errno));
 		return (1);
 	}
-    target = get_cd_target(cmd, env_list);
-    if (!target)
-        return (1);
-    if (err_targ(target) != 0)
-        return (1);
-    new_pwd = getcwd(NULL, 0);
-    if (!new_pwd)
+	target = get_cd_target(cmd, env_list);
+	if (!target)
+		return (1);
+	if (err_targ(target) != 0)
+		return (1);
+	new_pwd = getcwd(NULL, 0);
+	if (!new_pwd)
 	{
 		printf("minishell: cd: %s\n", strerror(errno));
 		return (1);
 	}
-    update_env(env_list, "OLDPWD", old_pwd);
-    update_env(env_list, "PWD", new_pwd);
-
-    return (0);
+	update_env(env_list, "OLDPWD", old_pwd);
+	update_env(env_list, "PWD", new_pwd);
+	return (0);
 }

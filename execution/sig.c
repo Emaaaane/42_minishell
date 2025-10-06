@@ -6,13 +6,11 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 17:53:24 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/09/30 15:53:45 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 18:14:07 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../minishell.h"
-
 
 int	exit_s(int status)
 {
@@ -23,16 +21,17 @@ int	exit_s(int status)
 	exit_status = status;
 	return (exit_status);
 }
-static void sigint_handler(int signal)
+
+static void	sigint_handler(int signal)
 {
-    (void)signal;
-    write(1, "\n", 1);
-    rl_on_new_line();
+	(void)signal;
+	write(1, "\n", 1);
+	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
 	exit_s(1);
 }
-    
+
 void	signals_main(void)
 {
 	signal(SIGINT, sigint_handler);

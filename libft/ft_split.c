@@ -14,8 +14,8 @@
 
 static int	count_del(const char *s, char c)
 {
-	int		count;
-	int		in_substring;
+	int	count;
+	int	in_substring;
 
 	count = 0;
 	in_substring = 0;
@@ -57,9 +57,9 @@ static void	free_memory(char **str, int j)
 
 static char	**fill_the_array(char **array, char const *s, char c)
 {
-	int		j;
-	int		start;
-	int		word_len;
+	int	j;
+	int	start;
+	int	word_len;
 
 	j = 0;
 	start = 0;

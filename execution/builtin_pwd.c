@@ -12,17 +12,18 @@
 
 #include "../minishell.h"
 
-int builtin_pwd(t_env *env_list) 
+int	builtin_pwd(t_env *env_list)
 {
-    (void)env_list;
-    char *cwd;
-    
-    cwd = getcwd(NULL, 0);
-    if (cwd == NULL) {
-        perror("minishell: pwd");
-        return 1;
-    }
-    printf("%s\n", cwd);
-    free(cwd);
-    return 0;
+	char	*cwd;
+
+	(void)env_list;
+	cwd = getcwd(NULL, 0);
+	if (cwd == NULL)
+	{
+		perror("minishell: pwd");
+		return (1);
+	}
+	printf("%s\n", cwd);
+	free(cwd);
+	return (0);
 }

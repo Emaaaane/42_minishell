@@ -6,10 +6,9 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 18:18:46 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/09/30 18:33:10 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 18:59:31 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../minishell.h"
 
@@ -28,6 +27,14 @@ int	list_size(t_env *list)
 	return (i);
 }
 
+void	is_expand(char *arg, t_env **env_list, char *expand)
+{
+	if (arg[0] == '$')
+	{
+		expand = expand_var(arg, *env_list);
+		arg = expand;
+	}
+}
 
 void	file_error(int error_num, char *file_name, char *cmd)
 {

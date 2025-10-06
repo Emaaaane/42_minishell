@@ -3,13 +3,11 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/10/01 16:33:27 by imel-haj         ###   ########.fr       */
+/*   Created: 2025/10/04 16:51:50 by hacharka          #+#    #+#             */
+/*   Updated: 2025/10/06 18:47:30 by hacharka         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
-
 /* ************************************************************************** */
 
 #include "../minishell.h"
@@ -33,46 +31,19 @@ int	isquotes(char *line)
 void	add_list(t_cmnd **head, t_cmnd *node)
 {
 	t_cmnd	*tmp;
-	
+
 	if (!node)
-		return;
+		return ;
 	if (!*head)
 	{
 		*head = node;
-		return;
+		return ;
 	}
 	tmp = *head;
 	while (tmp->next)
 		tmp = tmp->next;
 	tmp->next = node;
 	node->prev = tmp;
-}
-
-void	print_command(t_cmnd *command)
-{
-	t_cmnd	*tem = command;
-	int j = 0;
-	while(tem)
-	{
-		printf("commande %d:", j);
-		int i = 0;
-		while (tem->args[i])
-		{
-			printf("args {%s}\n", tem->args[i]);
-			i++;
-		}
-		t_redirect	*red = tem->red;
-		while (red)
-		{
-			if (red->type == HEREDOC)
-				printf("redirection : %d and the delemitor : %s expand_in_body: %d  ambiguous_red: %d\n", red->type, red->file, red->expand_in_body, red->ambiguous_red);
-			else
-				printf("redirection : %d and the file : %s expand_in_body: %d ambiguous_red: %d\n", red->type, red->file, red->expand_in_body, red->ambiguous_red);
-			red = red->next;
-		}
-		tem = tem->next;
-		j++;
-	}
 }
 
 t_cmnd	*parser(t_token *tokens, t_env *env)
@@ -93,13 +64,10 @@ t_cmnd	*parser(t_token *tokens, t_env *env)
 		if (!new)
 			return (NULL);
 		add_list(&command, new);
-		while (tmp && tmp->token_type != PIPE && tmp->token_type != AND)
+		while (tmp && tmp->token_type != PIPE)
 			tmp = tmp->next_token;
-		if (tmp && (tmp->token_type == PIPE || tmp->token_type == AND))
+		if (tmp && (tmp->token_type == PIPE))
 			tmp = tmp->next_token;
 	}
-	//print_command(command);
 	return (command);
 }
-
-

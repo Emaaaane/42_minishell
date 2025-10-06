@@ -22,24 +22,24 @@ int	is_quotes(char c)
 int	is_redi(char c)
 {
 	if (c == '>' || c == '<')
-		return 1;
-	return 0;
+		return (1);
+	return (0);
 }
 
 int	isoperator(t_type tkns)
 {
 	if (!tkns)
-		return 0;
-	if (tkns == PIPE || tkns == REDIC_OUT ||
-		tkns == REDIR_IN || tkns == HEREDOC || tkns == APPEND)
+		return (0);
+	if (tkns == PIPE || tkns == REDIC_OUT
+		|| tkns == REDIR_IN || tkns == HEREDOC || tkns == APPEND)
 		return (1);
 	return (0);
 }
 
 int	isredirection(t_token *tkns)
 {
-	if (tkns->token_type == REDIC_OUT || tkns->token_type == REDIR_IN ||
-		tkns->token_type == HEREDOC || tkns->token_type == APPEND)
+	if (tkns->token_type == REDIC_OUT || tkns->token_type == REDIR_IN
+		|| tkns->token_type == HEREDOC || tkns->token_type == APPEND)
 		return (1);
 	return (0);
 }

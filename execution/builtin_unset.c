@@ -2,44 +2,38 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   builtin_unset.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+
-	+:+     */
-/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+
-	+#+        */
-/*                                                +#+#+#+#+#+
-	+#+           */
-/*   Created: 2025/06/29 18:42:17 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/06/30 21:20:53 by imel-haj         ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/04 15:49:01 by imel-haj          #+#    #+#             */
+/*   Updated: 2025/10/06 18:58:29 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-
 int	is_valid_identifier(char *str)
 {
-	int i;
+	int	i;
+
 	if (!str || (!ft_isalpha(str[0]) && str[0] != '_'))
 	{
 		if (str[0] == '-' && str[1])
 			printf("minishell$: export: -%c: invalid option\n", str[1]);
 		else
 			printf("minishell$: unset: `%s': not a valid identifier\n", str);
+		exit_s(1);
 		return (0);
 	}
 	i = 1;
 	while (str[i])
 	{
 		if (str[i] == '!')
-		{
-			printf("minishell$: %s: event not found\n", str + i);
-			return (0);
-		}
+			return (printf("minishell$: %s: event not found\n", str + i),
+				exit_s(1), 0);
 		else if (!ft_isalnum(str[i]) && str[i] != '_')
-		{
-			printf("minishell$: unset: `%s': not a valid identifier\n", str);
-			return (0);
-		}
+			return (printf("minishell$: unset: `%s': not a valid identifier\n",
+					str), exit_s(1), 0);
 		i++;
 	}
 	return (1);
@@ -47,10 +41,12 @@ int	is_valid_identifier(char *str)
 
 static void	delete_env_node(t_env **env_list, char *key)
 {
-	t_env *cur = *env_list;
-	t_env *prev = NULL;
-	t_env *to_delete;
+	t_env	*cur;
+	t_env	*prev;
+	t_env	*to_delete;
 
+	cur = *env_list;
+	prev = NULL;
 	while (cur)
 	{
 		if (ft_strcmp(cur->key, key) == 0)
@@ -70,10 +66,11 @@ static void	delete_env_node(t_env **env_list, char *key)
 	}
 }
 
-void	builtin_unset(t_env **env_list, t_cmnd *cmd)
+int	builtin_unset(t_env **env_list, t_cmnd *cmd)
 {
-	int i = 1;
+	int	i;
 
+	i = 1;
 	while (cmd->args[i])
 	{
 		if (!is_valid_identifier(cmd->args[i]))
@@ -83,58 +80,9 @@ void	builtin_unset(t_env **env_list, t_cmnd *cmd)
 		}
 		else if (is_valid_identifier(cmd->args[i]))
 			delete_env_node(env_list, cmd->args[i]);
+		else if (is_valid_identifier(cmd->args[i]))
+			delete_env_node(env_list, cmd->args[i]);
 		i++;
 	}
+	return (0);
 }
-
-
-
-
-// void	export_with_args(t_cmnd *cmd, t_env **env_list, char *key, char *value,
-// 		int exported)
-// {
-// 	int i;
-// 	char *arg;
-// 	char *expand;
-// 	int len;
-
-// 	i = 0;
-// 	expand = NULL;
-// 	len = ft_len(cmd->args);
-// 	if (ft_strcmp(cmd->args[0], "export") == 0)
-// 		i = 1;
-// 	else
-// 		i = 0;
-// 	//is_exported(cmd);
-// 	while (i < len)
-// 	{
-// 		arg = cmd->args[i];
-// 		if (check_syntax_name(arg))
-// 		{
-// 			i++;
-// 			continue;
-// 		}
-// 		if (arg[0] == '$')
-// 		{
-// 			expand = expand_var(arg, *env_list);
-// 			arg = expand;
-// 		}
-// 		if (is_plus_before_first_equal(arg))
-// 			concat_value(env_list, arg, key, value, exported);
-// 		else if (ft_strchr(arg, '='))
-// 			export_equal(env_list, arg, key, value, exported);
-// 		else
-// 		{
-// 			key = ft_strdup(arg);
-// 			if (find_in_env_list(*env_list, key))
-// 			{
-// 				free(key);
-// 				i++;
-// 				continue ;
-// 			}
-// 			add_env(env_list, key, NULL, exported);
-// 			free(key);
-// 		}
-// 		i++;
-// 	}
-// }

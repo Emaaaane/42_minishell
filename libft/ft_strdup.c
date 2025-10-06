@@ -20,8 +20,8 @@ char	*ft_strdup(const char *s1)
 
 	len = ft_strlen(s1);
 	copy = malloc(len + 1);
-	if(!s1)
-		return NULL;
+	if (!s1)
+		return (NULL);
 	if (copy == NULL)
 	{
 		return (NULL);

@@ -46,7 +46,7 @@ int	split_the_red(char *input, t_token **tokens)
 		i++;
 	}
 	add_to_tokens_with_space(tokens, val, space);
-	return i;
+	return (i);
 }
 
 int	split_quotes(char *input, t_token **tokens)
@@ -70,7 +70,7 @@ int	split_quotes(char *input, t_token **tokens)
 		i++;
 	}
 	add_to_tokens_with_space(tokens, val, space);
-	return i;
+	return (i);
 }
 
 int	split_words(char *input, t_token **tokens)
@@ -81,10 +81,10 @@ int	split_words(char *input, t_token **tokens)
 
 	i = 0;
 	space = 0;
-	while (input[i] && !ft_isspace(input[i]) &&
-		   input[i] != '"' && input[i] != '\'' &&
-		   input[i] != '>' && input[i] != '<' &&
-		   input[i] != '|' && input[i] != '&')
+	while (input[i] && !ft_isspace(input[i])
+		&& input[i] != '"' && input[i] != '\''
+		&& input[i] != '>' && input[i] != '<'
+		&& input[i] != '|' && input[i] != '&')
 	{
 		i++;
 	}
@@ -95,5 +95,5 @@ int	split_words(char *input, t_token **tokens)
 		i++;
 	}
 	add_to_tokens_with_space(tokens, val, space);
-	return i;
+	return (i);
 }

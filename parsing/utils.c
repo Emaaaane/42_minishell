@@ -17,37 +17,28 @@
 t_type	get_token_type(char *value)
 {
 	if (ft_strcmp(value, "|") == 0)
-		return PIPE;
-	else if (ft_strcmp(value, "&&") == 0)
-		return AND;
+		return (PIPE);
 	else if (ft_strcmp(value, ">") == 0)
-		return REDIC_OUT;
+		return (REDIC_OUT);
 	else if (ft_strcmp(value, "<") == 0)
-		return REDIR_IN;
+		return (REDIR_IN);
 	else if (ft_strcmp(value, ">>") == 0)
-		return APPEND;
+		return (APPEND);
 	else if (ft_strcmp(value, "<<") == 0)
-		return HEREDOC;
+		return (HEREDOC);
 	else
-		return WORD;
+		return (WORD);
 }
 
-
-void	get_quote_type(char quote, t_token **tokens)
+t_quote	get_quote_type(char quote)
 {
-	t_token	*last;
-
-	last = *tokens;
-	while (last->next_token)
-		last = last->next_token;
 	if (quote == '"')
-		last->q_type = DOUBLE;
+		return (DOUBLE);
 	else if (quote == '\'')
-		last->q_type = SINGLE;
+		return (SINGLE);
 	else
-		last->q_type = GENERAL;
+		return (GENERAL);
 }
-
 
 int	args(t_token *data)
 {
@@ -72,11 +63,10 @@ t_token	*join_remaining(t_token *current, char **arg)
 	current = current->next_token;
 	joined = ft_strjoin(*arg, current->value);
 	if (*arg)
-		free(*arg);
+		free (*arg);
 	*arg = joined;
 	return (current);
 }
-
 
 t_token	*join_tokens(t_token *tmp, t_cmnd **node, int *i)
 {
@@ -88,8 +78,7 @@ t_token	*join_tokens(t_token *tmp, t_cmnd **node, int *i)
 	current = tmp;
 	while (current->next_token && current->next_token->space == 0
 		&& current->next_token->token_type != PIPE
-		&& !isredirection(current->next_token)
-		&& current->next_token->token_type != AND)
+		&& !isredirection(current->next_token))
 	{
 		current = current->next_token;
 		joined = ft_strjoin(arg, current->value);
@@ -97,8 +86,7 @@ t_token	*join_tokens(t_token *tmp, t_cmnd **node, int *i)
 		arg = joined;
 	}
 	if (current->next_token && current->next_token->token_type != PIPE
-		&& !isredirection(current->next_token)
-		&& current->next_token->token_type != AND)
+		&& !isredirection(current->next_token))
 		current = join_remaining(current, &arg);
 	(*node)->args[(*i)++] = arg;
 	return (current->next_token);

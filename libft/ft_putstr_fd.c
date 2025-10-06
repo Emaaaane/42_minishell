@@ -6,19 +6,20 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 03:43:28 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/09/27 03:57:07 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/03 18:18:05 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void ft_putstr_fd(char *str, int fd)
+void	ft_putstr_fd(char *str, int fd)
 {
-    int i;
-    i = 0;
-    while(str[i])
-    {
-        write(fd,&str[i],1);
-        i++;
-    }
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		write(fd, &str[i], 1);
+		i++;
+	}
 }
