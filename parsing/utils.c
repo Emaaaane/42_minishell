@@ -63,7 +63,7 @@ t_token	*join_remaining(t_token *current, char **arg)
 	current = current->next_token;
 	joined = ft_strjoin(*arg, current->value);
 	if (*arg)
-		free (*arg);
+		free(*arg);
 	*arg = joined;
 	return (current);
 }
@@ -74,6 +74,8 @@ t_token	*join_tokens(t_token *tmp, t_cmnd **node, int *i)
 	char	*joined;
 	t_token	*current;
 
+	if (ft_strcmp(tmp->value, "") == 0)
+		return (NULL);
 	arg = ft_strdup(tmp->value);
 	current = tmp;
 	while (current->next_token && current->next_token->space == 0

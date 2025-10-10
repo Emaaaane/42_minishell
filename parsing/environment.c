@@ -63,7 +63,7 @@ void	update_env(t_env **env_list, char *key, char *value)
 		}
 		tmp = tmp->next;
 	}
-	add_env (env_list, key, value, 1);
+	add_env(env_list, key, value, 1);
 }
 
 t_env	*init_env_from_envp(char **envp)

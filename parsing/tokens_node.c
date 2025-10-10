@@ -33,8 +33,8 @@ t_token	*create_node(char *data)
 	else
 		node->expanded = 0;
 	quote = set_quotes(data);
-	if ((quote == '\'' || quote == '"') && data[0] == quote
-		&& data[strlen(data) - 1] == quote)
+	if ((quote == '\'' || quote == '"') && data[0] == quote && data[strlen(data)
+			- 1] == quote)
 		init_quoted_token(quote, data, &node);
 	else
 	{

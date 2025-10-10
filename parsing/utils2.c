@@ -81,9 +81,8 @@ int	split_words(char *input, t_token **tokens)
 
 	i = 0;
 	space = 0;
-	while (input[i] && !ft_isspace(input[i])
-		&& input[i] != '"' && input[i] != '\''
-		&& input[i] != '>' && input[i] != '<'
+	while (input[i] && !ft_isspace(input[i]) && input[i] != '"'
+		&& input[i] != '\'' && input[i] != '>' && input[i] != '<'
 		&& input[i] != '|' && input[i] != '&')
 	{
 		i++;

@@ -12,8 +12,8 @@
 
 #include "../minishell.h"
 
-t_redirect	*redirect_node(t_type red, char *file,
-		int quoted, int ambiguous_red)
+t_redirect	*redirect_node(t_type red, char *file, int quoted,
+		int ambiguous_red)
 {
 	t_redirect	*node;
 

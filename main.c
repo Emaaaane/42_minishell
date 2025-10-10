@@ -12,30 +12,17 @@
 
 #include "minishell.h"
 
-void	disable_echoctl(void)
-{
-	struct termios	term;
-
-	tcgetattr (STDIN_FILENO, &term);
-	term.c_lflag &= ~ECHOCTL;
-	tcsetattr (STDIN_FILENO, TCSANOW, &term);
-}
-
-void	enable_echoctl(void)
-{
-	struct termios	term;
-
-	tcgetattr (STDIN_FILENO, &term);
-	term.c_lflag |= ECHOCTL;
-	tcsetattr (STDIN_FILENO, TCSANOW, &term);
-}
-
 t_env	*set_env(int ac, char **av, char **env)
 {
 	t_env	*list;
 
 	(void)ac;
 	(void)av;
+	if (!env || !env[0])
+	{
+		check_env(&list, env);
+		return (list);
+	}
 	return (list = init_env_from_envp(env));
 }
 

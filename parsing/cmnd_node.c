@@ -6,7 +6,7 @@
 /*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 14:34:58 by hacharka          #+#    #+#             */
-/*   Updated: 2025/10/04 13:12:09 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:39:26 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,8 @@ t_token	*join_redir_tokens(t_token *start, char **out, int *quoted)
 	return (cur);
 }
 
-t_token	*handle_redirection(t_token *tmp, char **filename,
-							int *quoted, t_cmnd **node)
+t_token	*handle_redirection(t_token *tmp, char **filename, int *quoted,
+		t_cmnd **node)
 {
 	t_token	*next;
 	int		ambiguous_red;
@@ -57,8 +57,8 @@ t_token	*handle_redirection(t_token *tmp, char **filename,
 	}
 	else
 		next = join_redir_tokens(tmp->next_token, filename, quoted);
-	append_redir(&(*node)->red, redirect_node(tmp->token_type, 
-			*filename, *quoted, ambiguous_red));
+	append_redir(&(*node)->red, redirect_node(tmp->token_type, *filename,
+			*quoted, ambiguous_red));
 	return (next);
 }
 
@@ -67,7 +67,8 @@ t_token	*handle_regular_token(t_token *tmp, t_cmnd **node, int *i)
 	char	*val;
 
 	val = tmp->value;
-	(*node)->args[(*i)++] = ft_strdup(val);
+	if (val[0] != '\0')
+		(*node)->args[(*i)++] = ft_strdup(val);
 	tmp = tmp->next_token;
 	return (tmp);
 }

@@ -6,7 +6,7 @@
 /*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 17:02:26 by hacharka          #+#    #+#             */
-/*   Updated: 2025/10/06 18:41:14 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:13:24 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,13 @@ int	check_syntax_name(char *str)
 		return (1);
 	}
 	i = 1;
-	while (str[i] != '=')
+	while (str[i])
 	{
 		if (str[i] == '+' && str[i + 1] == '=')
 			i++;
-		else if (!ft_isalnum(str[i]) && str[i] != '_' && str[i] != '=')
+		else if (str[i] == '=')
+			break ;
+		else if (!ft_isalnum(str[i]) && str[i] != '_')
 		{
 			printf("minishell$: export: `%s': not a valid identifier\n", str);
 			exit_s(1);

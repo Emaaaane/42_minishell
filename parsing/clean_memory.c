@@ -48,7 +48,7 @@ void	free_tkns(t_token **tkns)
 	}
 }
 
-void	free_args(char	**args)
+void	free_args(char **args)
 {
 	int	i;
 

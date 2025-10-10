@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 21:09:20 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/06 20:37:59 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/10 13:36:26 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,7 +153,6 @@ int						split_quotes(char *input, t_token **tokens);
 int						split_words(char *input, t_token **tokens);
 int						split_the_red(char *input, t_token **tokens);
 void					arguments(t_token *data, t_cmnd **node);
-int						print_error(char *msg, int code);
 int						check_redi(char *input, int *i);
 int						check_quotes(char *input);
 int						check_pipe(char *input, int *i);
@@ -183,7 +182,9 @@ t_token					*skip_delimiter(t_token *current);
 void					insert_token_after(t_token **current, char *word);
 int						is_redirection(char *seq);
 int						invalide_redirection(char *seq, int len);
-int						print_error(char *msg, int code);
+int						print_error(char *msg, char *detail, int code);
+int						skip_quotes(char *input, int i);
+int						red_error(char *input, int *i, char *seq);
 // EXECUTION
 
 void					concat_value(t_params *params, char *key, char *value);
@@ -234,10 +235,13 @@ bool					check_directory(char *path);
 char					*check_if_exist_path(t_cmnd *cmd, t_env *env);
 void					child_process(t_env *env, t_cmnd *cmd);
 void					parent_process(t_cmnd *cmd);
+void					disable_echoctl(void);
+void					enable_echoctl(void);
 char					*get_executable_paths(char **path, char *cmd);
 void					file_error(int error_num, char *file_name, char *cmd);
 int						status_scan(int *status);
 bool					wait_and_exit(int last_pid);
 void					free_strarray(char ***ptr);
+void					check_env(t_env **env_list, char **envp);
 int						exit_s(int status);
 #endif

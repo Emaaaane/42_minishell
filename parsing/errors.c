@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   errors.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 17:15:01 by hacharka          #+#    #+#             */
-/*   Updated: 2025/06/27 23:05:55 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/09 16:17:10 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,23 +22,23 @@ int	check_redi(char *input, int *i)
 		(*i)++;
 	seq = ft_substr(input, start, *i - start);
 	if (ft_strcmp(seq, "><") == 0)
-		return (free(seq), 
-			exit_s(print_error("syntax error near unexpected token `<'",
+		return (free(seq),
+			exit_s(print_error("syntax error near unexpected token `<'", NULL,
 					258)), 1);
-	if (is_redirection(seq))
-	{
-		free(seq);
-		while (input[*i] && ft_isspace(input[*i]))
-			(*i)++;
-		if (!input[*i] || is_redi(input[*i]))
-			return (exit_s(print_error("syntax error near unexpected token \
-			`newline'", 258)), 1);
-		return (0);
-	}
 	if (*i - start > 2 && invalide_redirection(seq, *i - start))
 		return (1);
-	free(seq);
-	return (0);
+	if (is_redirection(seq))
+	{
+		while (input[*i] && ft_isspace(input[*i]))
+			(*i)++;
+		if (!input[*i])
+			return (free(seq), exit_s(
+					print_error("syntax error near unexpected token `newline'",
+						NULL, 258)), 1);
+		if (is_redi(input[*i]) && red_error(input, i, seq))
+			return (1);
+	}
+	return (free(seq), 0);
 }
 
 int	check_quotes(char *input)
@@ -61,7 +61,7 @@ int	check_quotes(char *input)
 	}
 	if (quote != 0)
 	{
-		exit_s(print_error("syntax error: unclosed quote", 258));
+		exit_s(print_error("syntax error: unclosed quote", NULL, 258));
 		return (1);
 	}
 	return (0);
@@ -72,10 +72,11 @@ int	check_pipe(char *input, int *i)
 	(*i)++;
 	while (ft_isspace(input[*i]))
 		(*i)++;
-	if (!input[*i] || input[*i] == '|'
-		|| (input[*i] == '>' && input[(*i) + 1] == '<'))
+	if (!input[*i] || input[*i] == '|' || (input[*i] == '>' && input[(*i)
+				+ 1] == '<'))
 	{
-		exit_s(print_error("syntax error near unexpected token `|'", 258));
+		exit_s(print_error("syntax error near unexpected token `|'", NULL,
+				258));
 		return (1);
 	}
 	return (0);
@@ -84,20 +85,21 @@ int	check_pipe(char *input, int *i)
 int	check_start(char *input, int i)
 {
 	if (input[i] == '|')
-		return (exit_s(print_error("syntax error near \
-		unexpected token `|'", 258)), 1);
+		return (exit_s(print_error("syntax error near unexpected token `|'",
+					NULL, 258)), 1);
 	else if (input[i] == '&')
-		return (exit_s(print_error("syntax error near \
-		unexpected token `&'", 258)), 1);
+		return (exit_s(print_error("syntax error near unexpected token `&'",
+					NULL, 258)), 1);
 	else if (input[i] == '!')
-		return (exit_s(print_error("syntax error near \
-		unexpected token `newline'", 258)), 1);
+		return (exit_s(
+				print_error("syntax error near unexpected token `newline'",
+					NULL, 258)), 1);
 	else if (input[i] == ';')
-		return (exit_s(print_error("syntax error near \
-		unexpected token `;'", 258)), 1);
+		return (exit_s(print_error("syntax error near unexpected token `;'",
+					NULL, 258)), 1);
 	else if (input[i] == ')')
-		return (exit_s(print_error("syntax error near \
-		unexpected token `;'", 258)), 1);
+		return (exit_s(print_error("syntax error near unexpected token `)'",
+					NULL, 258)), 1);
 	return (0);
 }
 
@@ -116,11 +118,14 @@ int	check_syntax(char *input)
 		return (1);
 	while (input[i])
 	{
-		if (is_redi(input[i]) && check_redi(input, &i))
+		if (is_quotes(input[i]))
+			i = skip_quotes(input, i);
+		else if (is_redi(input[i]) && check_redi(input, &i))
 			return (1);
 		else if (input[i] == '|' && check_pipe(input, &i))
 			return (1);
-		i++;
+		else
+			i++;
 	}
 	return (0);
 }

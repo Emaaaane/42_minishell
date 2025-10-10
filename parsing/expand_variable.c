@@ -6,7 +6,7 @@
 /*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/19 20:27:50 by hacharka          #+#    #+#             */
-/*   Updated: 2025/07/03 20:42:32 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/09 16:16:12 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,8 @@ char	*expand_var(char *str, t_env *env)
 		{
 			if (str[i] == '$' && str[i + 1] == '?')
 				i = exit_status(i, &ret);
-			else if (str[i] == '$' 
-				&& (ft_isalnum(str[i + 1]) || str[i + 1] == '_'))
+			else if (str[i] == '$' && (ft_isalnum(str[i + 1]) || str[i
+						+ 1] == '_'))
 				i = variable_expansion(str, i, &ret, env);
 		}
 		else

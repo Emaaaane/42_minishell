@@ -4,8 +4,7 @@ NAME = minishell
 
 CC = cc
 READLINE_PREFIX := $(shell brew --prefix readline)
-CFLAGS += -Wall -Wextra -Werror  -I$(READLINE_PREFIX)/include  
-#-g -fsanitize=address  
+CFLAGS += -Wall -Wextra -Werror  -I$(READLINE_PREFIX)/include  -g -fsanitize=address  
 LDFLAGS +=  -lreadline -lhistory  -L$(READLINE_PREFIX)/lib -lreadline -lhistory
 
 
@@ -57,6 +56,7 @@ SRC = 	parsing/parsing.c \
 		execution/check_path.c \
 		execution/redirections.c \
 		execution/sig.c \
+		execution/utils2.c \
 		execution/export_utils.c \
 		execution/heredoc.c \
 		execution/utils.c \

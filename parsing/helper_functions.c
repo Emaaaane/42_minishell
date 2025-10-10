@@ -6,7 +6,7 @@
 /*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 16:21:24 by hacharka          #+#    #+#             */
-/*   Updated: 2025/10/06 18:47:51 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/09 16:15:51 by hacharka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	exit_status(int i, char **ret)
 	return (i);
 }
 
-char	*search_in_env(t_env *env, char	*value)
+char	*search_in_env(t_env *env, char *value)
 {
 	t_env	*tmp;
 	char	*replace;
@@ -54,13 +54,13 @@ char	*replace_value(char *str, int *i, t_env *env)
 
 	len = 0;
 	start = *i;
-	while (str[start + len] && (ft_isalnum(str[start + len])
-			|| str[start + len] == '_'))
+	while (str[start + len] && (ft_isalnum(str[start + len]) || str[start
+				+ len] == '_'))
 		len++;
 	if (len == 0)
-		return (ft_strdup("")); 
+		return (ft_strdup(""));
 	key = ft_substr(str, start, len);
-	val = search_in_env(env, key); 
+	val = search_in_env(env, key);
 	*i += len;
 	free(key);
 	return (val);

@@ -30,8 +30,8 @@ int	isoperator(t_type tkns)
 {
 	if (!tkns)
 		return (0);
-	if (tkns == PIPE || tkns == REDIC_OUT
-		|| tkns == REDIR_IN || tkns == HEREDOC || tkns == APPEND)
+	if (tkns == PIPE || tkns == REDIC_OUT || tkns == REDIR_IN || tkns == HEREDOC
+		|| tkns == APPEND)
 		return (1);
 	return (0);
 }
