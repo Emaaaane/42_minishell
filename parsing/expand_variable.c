@@ -78,6 +78,8 @@ char	*expand_var(char *str, t_env *env)
 			else if (str[i] == '$' && (ft_isalnum(str[i + 1]) || str[i
 						+ 1] == '_'))
 				i = variable_expansion(str, i, &ret, env);
+			else
+				i++;
 		}
 		else
 		{

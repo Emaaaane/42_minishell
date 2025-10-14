@@ -3,13 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
-/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
+/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/15 21:24:17 by hacharka          #+#    #+#             */
-/*   Updated: 2025/06/30 19:10:36 by hacharka         ###   ########.fr       */
-/*   Updated: 2025/06/30 19:10:36 by hacharka         ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2025/10/14 15:42:03 by imel-haj         ###   ########.fr       */
 /*                                                                            */
+/* ************************************************************************** */
+
 /* ************************************************************************** */
 
 #include "../minishell.h"
@@ -74,8 +74,6 @@ t_token	*join_tokens(t_token *tmp, t_cmnd **node, int *i)
 	char	*joined;
 	t_token	*current;
 
-	if (ft_strcmp(tmp->value, "") == 0)
-		return (NULL);
 	arg = ft_strdup(tmp->value);
 	current = tmp;
 	while (current->next_token && current->next_token->space == 0

@@ -26,13 +26,13 @@ t_env	*set_env(int ac, char **av, char **env)
 	return (list = init_env_from_envp(env));
 }
 
-void	parse_cmnd(char *input, t_env *list_env)
+void	parse_cmnd(char *input, t_env **list_env)
 {
 	t_token	*tokens;
 	t_cmnd	*cmd_list;
 
 	tokens = tokenize(input);
-	cmd_list = parser(tokens, list_env);
+	cmd_list = parser(tokens, *list_env);
 	if (cmd_list)
 	{
 		execute_commands(cmd_list, list_env);
@@ -65,7 +65,7 @@ int	main(int ac, char **av, char **env)
 			free(input);
 			continue ;
 		}
-		parse_cmnd(input, list_env);
+		parse_cmnd(input, &list_env);
 	}
 	free_env(list_env);
 	rl_clear_history();

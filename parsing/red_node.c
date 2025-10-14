@@ -26,6 +26,7 @@ t_redirect	*redirect_node(t_type red, char *file, int quoted,
 	else
 		node->expand_in_body = 0;
 	node->file = ft_strdup(file);
+	free(file);
 	node->ambiguous_red = ambiguous_red;
 	node->next = NULL;
 	return (node);

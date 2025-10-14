@@ -6,11 +6,38 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 17:14:19 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/10 16:28:19 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/13 17:57:58 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
+char	*check_env_value(char *key, t_env **env_list)
+{
+	char	*cwd;
+
+	if (ft_strcmp(key, "PWD") == 0)
+	{
+		cwd = getcwd(NULL, 0);
+		if (cwd)
+		{
+			add_env(env_list, "PWD", cwd, 1);
+			free(cwd);
+			return (get_env_value("PWD", env_list));
+		}
+	}
+	if (ft_strcmp(key, "OLDPWD") == 0)
+	{
+		cwd = getcwd(NULL, 0);
+		if (cwd)
+		{
+			add_env(env_list, "OLDPWD", cwd, 1);
+			free(cwd);
+			return (get_env_value("OLDPWD", env_list));
+		}
+	}
+	return (NULL);
+}
 
 void	check_env(t_env **env_list, char **envp)
 {
@@ -21,8 +48,8 @@ void	check_env(t_env **env_list, char **envp)
 		add_env(env_list,
 			ft_strdup("PATH"),
 			ft_strdup("/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:.:"
-				"/Applications/Visual Studio Code.app/Contents/Resources/"
-				"app/bin"),
+				"/Applications/Visual Studio Code.app/Contents/"
+				"Resources/app/bin"),
 			1);
 		if (getcwd(cwd, sizeof(cwd)))
 			add_env(env_list, ft_strdup("PWD"), ft_strdup(cwd), 1);

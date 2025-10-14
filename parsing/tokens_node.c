@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens_node.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
+/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 17:33:33 by hacharka          #+#    #+#             */
-/*   Updated: 2025/10/04 17:11:34 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:47:30 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	init_quoted_token(char quote, char *data, t_token **node)
 {
 	(*node)->q_type = get_quote_type(quote);
 	(*node)->value = ft_substr(data, 1, ft_strlen(data) - 2);
-	(*node)->token_type = get_token_type((*node)->value);
+	(*node)->token_type = WORD;
 	free(data);
 }
 

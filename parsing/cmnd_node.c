@@ -87,7 +87,7 @@ void	arguments(t_token *data, t_cmnd **node)
 		if (ft_strcmp(tmp->value, "$") == 0 && tmp->next_token
 			&& tmp->next_token->q_type != GENERAL)
 			tmp = tmp->next_token;
-		if (isredirection(tmp) && tmp->next_token)
+		if (isredirection(tmp) && tmp->token_type != WORD && tmp->next_token)
 		{
 			tmp = handle_redirection(tmp, &filename, &quoted, node);
 			if (!tmp)

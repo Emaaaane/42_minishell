@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 21:09:20 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/10 13:36:26 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:10:35 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,11 @@
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
+# include <stdio.h>
+# include <readline/history.h>
+# include <readline/readline.h>
 # include <signal.h>
 # include <stdbool.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/stat.h>
@@ -28,10 +30,10 @@
 # include <unistd.h>
 // # include "/Users/hacharka/.brew/opt/readline/include/readline/history.h"
 // # include "/Users/hacharka/.brew/opt/readline/include/readline/readline.h"
-// # include "/Users/imel-haj/goinfre/homebrew/opt/readline\
-// /include/readline/history.h"
-// # include "/Users/imel-haj/goinfre/homebrew/opt/readline\
-// /include/readline/readline.h"
+# include "/Users/imel-haj/goinfre/homebrew/opt\
+/readline/include/readline/history.h"
+# include "/Users/imel-haj/goinfre/homebrew/opt\
+/readline/include/readline/readline.h"
 
 typedef enum s_type
 {
@@ -167,6 +169,7 @@ int						should_expand(t_token *data);
 char					*expand_var(char *data, t_env *env);
 void					add_to_tokens_with_space(t_token **tokens, char *val,
 							int has_space);
+char					*check_env_value(char *key, t_env **env_list);
 int						check_syntax_name(char *str);
 t_token					*join_tokens(t_token *tmp, t_cmnd **node, int *i);
 t_quote					get_quote_type(char quote);
@@ -193,10 +196,10 @@ int						split_by_delimiter(char *arg, const char *delimiter,
 t_env					*find_in_env_list(t_env *env_list, char *name);
 void					print_export_list(t_env *env_list);
 void					export_equal(t_params *params, char *key, char *value);
-int						execute_builtin(t_cmnd *cmd, t_env *env_list);
+int						execute_builtin(t_cmnd *cmd, t_env **env_list);
 int						is_builtin(char *cmd);
 int						builtin_cd(t_cmnd *cmd, t_env **env_list);
-void					execute_commands(t_cmnd *cmd, t_env *env_list);
+void					execute_commands(t_cmnd *cmd, t_env **env_list);
 char					*get_env_value(char *key, t_env **env_list);
 int						builtin_pwd(t_env *env_list);
 int						builtin_echo(char **arg);

@@ -4,7 +4,7 @@ NAME = minishell
 
 CC = cc
 READLINE_PREFIX := $(shell brew --prefix readline)
-CFLAGS += -Wall -Wextra -Werror  -I$(READLINE_PREFIX)/include  -g -fsanitize=address  
+CFLAGS += -Wall -Wextra -Werror  -I$(READLINE_PREFIX)/include   
 LDFLAGS +=  -lreadline -lhistory  -L$(READLINE_PREFIX)/lib -lreadline -lhistory
 
 

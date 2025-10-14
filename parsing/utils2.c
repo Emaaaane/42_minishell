@@ -15,10 +15,8 @@
 int	split_operator(char *input, t_token **tokens)
 {
 	int		i;
-	char	op;
 
 	i = 1;
-	op = input[0];
 	if (input[0] && input[1] && input[0] == input[1])
 		i = 2;
 	add_to_tokens_with_space(tokens, ft_substr(input, 0, i), 1);
@@ -83,7 +81,7 @@ int	split_words(char *input, t_token **tokens)
 	space = 0;
 	while (input[i] && !ft_isspace(input[i]) && input[i] != '"'
 		&& input[i] != '\'' && input[i] != '>' && input[i] != '<'
-		&& input[i] != '|' && input[i] != '&')
+		&& input[i] != '|')
 	{
 		i++;
 	}

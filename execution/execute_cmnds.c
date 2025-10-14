@@ -12,7 +12,7 @@
 
 #include "../minishell.h"
 
-void	execute_commands(t_cmnd *cmd, t_env *env_list)
+void	execute_commands(t_cmnd *cmd, t_env **env_list)
 {
 	signal(SIGINT, SIG_IGN);
 	if (!handle_heredoc(cmd))
@@ -28,5 +28,5 @@ void	execute_commands(t_cmnd *cmd, t_env *env_list)
 		reset_shell(cmd);
 	}
 	else
-		execute_pipeline(cmd, env_list);
+		execute_pipeline(cmd, *env_list);
 }

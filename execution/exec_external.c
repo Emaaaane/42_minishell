@@ -6,7 +6,7 @@
 /*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 14:28:14 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/03 20:21:19 by imel-haj         ###   ########.fr       */
+/*   Updated: 2025/10/10 17:41:21 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	child_process(t_env *env, t_cmnd *cmd)
 	if (!dup_std_fds(cmd))
 		exit(1);
 	if (is_builtin(cmd->args[0]))
-		return (execute_builtin(cmd, env), exit(0));
+		return (execute_builtin(cmd, &env), exit(0));
 	else
 	{
 		path = check_if_exist_path(cmd, env);

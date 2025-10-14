@@ -45,14 +45,6 @@ char	set_quotes(char *s)
 	return (quote);
 }
 
-void	add_to_tokens(t_token **list, char *value)
-{
-	t_token	*new_node;
-
-	new_node = create_node(value);
-	add_to_list(list, new_node);
-}
-
 void	add_to_tokens_with_space(t_token **tokens, char *val, int has_space)
 {
 	t_token	*new;
@@ -75,7 +67,7 @@ t_token	*tokenize(char *input)
 			i += split_quotes(&input[i], &tokens);
 		else if (input[i] == '>' || input[i] == '<')
 			i += split_the_red(&input[i], &tokens);
-		else if (input[i] == '|' || (input[i] == '&' && input[i + 1] == '&'))
+		else if (input[i] == '|')
 			i += split_operator(&input[i], &tokens);
 		else if (!ft_isspace(input[i]))
 			i += split_words(&input[i], &tokens);

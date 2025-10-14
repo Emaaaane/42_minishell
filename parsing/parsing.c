@@ -12,22 +12,6 @@
 
 #include "../minishell.h"
 
-int	isquotes(char *line)
-{
-	int	i;
-	int	quotes;
-
-	i = 0;
-	quotes = 0;
-	while (line[i])
-	{
-		if (line[i] == 34 || line[i] == 39)
-			quotes++;
-		i++;
-	}
-	return (quotes);
-}
-
 void	add_list(t_cmnd **head, t_cmnd *node)
 {
 	t_cmnd	*tmp;

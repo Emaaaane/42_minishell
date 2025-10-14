@@ -3,41 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_cd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hacharka <hacharka@student.42.fr>          +#+  +:+       +#+        */
+/*   By: imel-haj <imel-haj@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 17:19:37 by imel-haj          #+#    #+#             */
-/*   Updated: 2025/10/04 19:22:07 by hacharka         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:15:12 by imel-haj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-
-char	*check_env_value(char *key, t_env **env_list)
-{
-	char	*cwd;
-
-	if (ft_strcmp(key, "PWD") == 0)
-	{
-		cwd = getcwd(NULL, 0);
-		if (cwd)
-		{
-			add_env(env_list, "PWD", cwd, 1);
-			free(cwd);
-			return (get_env_value("PWD", env_list));
-		}
-	}
-	if (ft_strcmp(key, "OLDPWD") == 0)
-	{
-		cwd = getcwd(NULL, 0);
-		if (cwd)
-		{
-			add_env(env_list, "OLDPWD", cwd, 1);
-			free(cwd);
-			return (get_env_value("OLDPWD", env_list));
-		}
-	}
-	return (NULL);
-}
 
 char	*get_env_value(char *key, t_env **env_list)
 {
@@ -88,6 +61,16 @@ static char	*get_cd_target(t_cmnd *cmd, t_env **env_list)
 	return (target);
 }
 
+static int	check_pwd(char *pwd)
+{
+	if (!pwd)
+	{
+		printf("minishell: cd: %s\n", strerror(errno));
+		return (0);
+	}
+	return (1);
+}
+
 int	builtin_cd(t_cmnd *cmd, t_env **env_list)
 {
 	char	*target;
@@ -95,23 +78,22 @@ int	builtin_cd(t_cmnd *cmd, t_env **env_list)
 	char	*new_pwd;
 
 	old_pwd = getcwd(NULL, 0);
-	if (!old_pwd)
-	{
-		printf("minishell: cd: %s\n", strerror(errno));
+	if (!check_pwd(old_pwd))
 		return (1);
-	}
 	target = get_cd_target(cmd, env_list);
 	if (!target)
 		return (1);
 	if (err_targ(target) != 0)
-		return (1);
-	new_pwd = getcwd(NULL, 0);
-	if (!new_pwd)
 	{
-		printf("minishell: cd: %s\n", strerror(errno));
+		free(old_pwd);
 		return (1);
 	}
+	new_pwd = getcwd(NULL, 0);
+	if (!check_pwd(new_pwd))
+		return (1);
 	update_env(env_list, "OLDPWD", old_pwd);
 	update_env(env_list, "PWD", new_pwd);
+	free(old_pwd);
+	free(new_pwd);
 	return (0);
 }
